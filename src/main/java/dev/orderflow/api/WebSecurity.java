@@ -13,7 +13,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
-import static org.springframework.security.config.Customizer.withDefaults;
 
 @Profile("api")
 @Configuration
@@ -32,8 +31,10 @@ class WebSecurity {
 
     @Bean
     SecurityFilterChain routes(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(rules -> rules.anyRequest().authenticated())
-                .formLogin(withDefaults())
+        return http.authorizeHttpRequests(rules -> rules
+                        .requestMatchers("/style.css", "/mark.svg").permitAll()
+                        .anyRequest().authenticated())
+                .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll())
                 .exceptionHandling(errors -> errors.defaultAuthenticationEntryPointFor(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
                         PathPatternRequestMatcher.withDefaults().matcher("/api/**")))

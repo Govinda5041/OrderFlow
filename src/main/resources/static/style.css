@@ -1,0 +1,85 @@
+:root { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #163631; background: #f3f5f0; }
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: transparent; font-weight: 600; }
+button:disabled { cursor: default; opacity: .4; }
+button:not(:disabled):hover { filter: brightness(.9); }
+:focus-visible { outline: 3px solid #479ddb; outline-offset: 3px; }
+[hidden], [role=alert]:empty { display: none !important; }
+.wrap { width: min(1080px, 92%); margin: auto; }
+header, .login { background: #123931; color: white; }
+.bar, .row, .brand, header form, .stepper, .option { display: flex; align-items: center; gap: 14px; }
+.row, .bar { justify-content: space-between; }
+.bar { height: 78px; }
+.brand { font-size: 22px; letter-spacing: -.9px; font-weight: 750; gap: 10px; }
+.brand img { width: 36px; }
+header form { font-size: 14px; }
+header button { border: 1px solid #ffffff55; padding: 6px 14px; border-radius: 9px; }
+header strong { text-transform: capitalize; }
+.eyebrow { color: #477364; font-size: 12px; font-weight: 750; letter-spacing: 2px; text-transform: uppercase; margin-top: 42px; }
+h1 { font-size: clamp(34px, 4vw, 44px); letter-spacing: -1.8px; line-height: 1.25; margin: 4px 0 26px; }
+h2 { font-size: 21px; letter-spacing: -.55px; }
+.columns { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; padding-bottom: 60px; }
+.panel { padding: 28px; border-radius: 18px; background: white; color: #163631; border: 1px solid #dce3db; box-shadow: 0 4px 10px #19381205; }
+#products { margin-top: 8px; }
+.product { padding: 19px 0; border-bottom: 1px solid #e7ebe5; }
+.art { width: 54px; height: 54px; border-radius: 13px; display: grid; place-items: center; }
+.art svg { width: 36px; height: 36px; }
+.NOTE { background: #e5e7fc; }
+.PEN { background: #fff0cc; }
+.BAG { background: #fce3da; }
+.description { flex: 1; }
+small, .muted, .pages { display: block; font-size: 14px; color: #62746f; }
+.stepper { gap: 0; border-radius: 10px; background: #f2f5f1; }
+.stepper button { font-size: 19px; padding: 3px 10px; }
+.stepper output { min-width: 26px; text-align: center; font-weight: 650; }
+.total { margin: 20px 0; font-size: 18px; }
+#amount { font-size: 24px; }
+.option { font-size: 14px; gap: 9px; margin-bottom: 18px; cursor: pointer; }
+.option input { width: 17px; height: 17px; accent-color: #174b41; margin: 0; }
+.primary { background: #b9f474; color: #142f25; border-radius: 11px; width: 100%; padding: 14px; font-weight: 700; }
+.hint { margin-top: 11px; font-size: 13px; text-align: center; }
+[role=alert] { color: #a53316; margin: 14px 0; }
+.plain { padding: 5px 0; color: #286254; font-size: 14px; }
+.plain:hover { text-decoration: underline; }
+#timeline { padding: 22px; background: #f2f6ef; border-radius: 12px; margin: 22px 0 12px; }
+#timeline:empty { display: none; }
+#timeline ol { margin: 16px 0 0; padding: 0; font-size: 14px; }
+#timeline li { padding: 5px 0; }
+#timeline li::before { content: ""; width: 9px; height: 9px; background: #518c68; border-radius: 50%; }
+#timeline li span { flex: 1; }
+#timeline time { color: #52675e; font-variant-numeric: tabular-nums; font-size: 13px; }
+#history .empty { text-align: center; padding: 86px 8px; }
+#history .empty img { width: 60px; margin-bottom: 14px; }
+.item { width: 100%; border-bottom: 1px solid #e7ebe5; text-align: left; padding: 16px 0; font-size: 15px; }
+.item small { font-weight: 400; font-size: 13px; }
+.item:hover, .item[aria-pressed=true] { color: #217754; }
+.badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; color: #4a4988; background: #ededfa; }
+.PAID { color: #145836; background: #ddf6df; }
+.SOLD_OUT, .CANCELLED, .DECLINED { color: #933916; background: #ffebdf; }
+.pages { display: flex; margin-top: 18px; }
+.login { display: grid; place-items: center; min-height: 100vh; }
+.signin { width: min(400px, 92vw); padding: 24px 0; }
+.signin .brand { justify-content: center; margin-bottom: 28px; font-size: 26px; }
+.signin h1 { font-size: 30px; margin: 0 0 8px; }
+.signin label { display: block; font-size: 14px; font-weight: 600; margin-top: 19px; }
+.signin input, .signin select { display: block; width: 100%; margin: 6px 0; border: 1px solid #becac5; background: white; border-radius: 9px; padding: 11px; }
+.signin button { margin-top: 18px; }
+@media (max-width: 850px) {
+  .wrap { max-width: 580px; }
+  .columns { grid-template-columns: 1fr; gap: 16px; }
+  .eyebrow { margin-top: 24px; }
+}
+@media (max-width: 480px) {
+  .panel { padding: 18px; }
+  .bar { height: 68px; }
+  .brand { font-size: 19px; }
+  .brand img { width: 30px; }
+  .row, header form { gap: 8px; }
+  .art { width: 40px; height: 44px; }
+  .description { font-size: 14px; }
+  .stepper button { padding: 5px 9px; }
+  .item { font-size: 14px; flex-wrap: wrap; }
+  #timeline { padding: 15px; }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · OrderFlow</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shop.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img alt="" src="/mark.svg">OrderFlow</div>
+      <form method="post" action="/logout">
+        <strong id="buyer"></strong>
+        <input name="_csrf" type="hidden" id="logout-token">
+        <button>Sign out</button>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Stationery shop</p>
+    <h1>Checkout</h1>
+    <div class="columns">
+      <section class="panel">
+        <h2>Your basket</h2>
+        <div id="products"></div>
+        <div class="row total"><strong>Total</strong><strong id="amount"></strong></div>
+        <label class="option"><input type="checkbox" id="decline">Simulate a declined payment</label>
+        <button id="send" class="primary" disabled>Place order</button>
+        <p class="muted hint">Demo only. No money changes hands.</p>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="panel">
+        <div class="row"><h2>Order history</h2><button id="refresh" class="plain">Refresh ↻</button></div>
+        <div id="timeline" aria-live="polite"></div>
+        <div id="history"></div>
+        <div class="row pages" hidden>
+          <button id="back" class="plain">← Newer</button><span id="page"></span>
+          <button id="more" class="plain">Older →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <template id="product">
+    <div class="row product">
+      <div class="art" aria-hidden="true"></div>
+      <div class="description"><strong></strong><small></small></div>
+      <div class="stepper">
+        <button>−</button><output>0</output><button>+</button>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
