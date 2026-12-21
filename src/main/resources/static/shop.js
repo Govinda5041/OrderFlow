@@ -15,13 +15,18 @@ const items = {};
 let session, pending, selected, timer;
 let page = 0, revision = 0, sending = false;
 
-async function request(path, options = {}) {
+async function fetchApi(path, options = {}) {
   const response = await fetch("/api/" + path, options);
   if (response.status === 401 || response.status === 403) {
     location.replace("/login");
     throw new Error("Sign in again.");
   }
   if (!response.ok) throw new Error("Request failed (" + response.status + "). Please retry.");
+  return response;
+}
+
+async function request(path, options) {
+  const response = await fetchApi(path, options);
   return response.json();
 }
 
@@ -83,7 +88,7 @@ function showReceipt({order, history}) {
   }
 }
 
-function showHistory(orders) {
+function showHistory(orders, hasMore) {
   const list = $("#history");
   list.replaceChildren();
   if (!orders.length) {
@@ -102,9 +107,9 @@ function showHistory(orders) {
     row.onclick = () => { selected = order.id; refresh(); };
     list.append(row);
   }
-  $(".pages").hidden = !page && orders.length < 20;
+  $(".pages").hidden = !page && !hasMore;
   $("#back").disabled = !page;
-  $("#more").disabled = orders.length < 20;
+  $("#more").disabled = !hasMore;
   $("#page").textContent = "Page " + (page + 1);
 }
 
@@ -112,11 +117,12 @@ async function refresh() {
   const current = ++revision;
   clearTimeout(timer);
   try {
-    const orders = await request("orders?page=" + page);
+    const response = await fetchApi("orders?page=" + page);
+    const orders = await response.json();
     if (current !== revision) return;
     if (!orders.length && page > 0) return changePage(-1);
     if (!orders.some(o => o.id === selected)) selected = orders[0]?.id;
-    showHistory(orders);
+    showHistory(orders, response.headers.get("X-Has-More") === "true");
     if (selected) {
       const receipt = await request("orders/" + selected);
       if (current !== revision) return;

@@ -5,6 +5,7 @@ import dev.orderflow.domain.Catalogue;
 import dev.orderflow.domain.OrderEvent;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -46,11 +47,15 @@ class CheckoutController {
     }
 
     @GetMapping("/orders")
-    List<OrderStore.Summary> history(Principal principal, @RequestParam(defaultValue = "0") int page) {
+    ResponseEntity<List<OrderStore.Summary>> history(Principal principal,
+                                                      @RequestParam(defaultValue = "0") int page) {
         if (page < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be non-negative");
         }
-        return orders.recent(principal.getName(), page);
+        var history = orders.recent(principal.getName(), page);
+        return ResponseEntity.ok()
+                .header("X-Has-More", Boolean.toString(history.hasMore()))
+                .body(history.orders());
     }
 
     @GetMapping("/orders/{id}")

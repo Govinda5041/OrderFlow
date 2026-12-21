@@ -24,6 +24,14 @@ public class OrderStore {
                           boolean simulateDecline, Stage stage) {}
     public record Step(Stage stage, Instant recordedAt) {}
     public record Receipt(Summary order, List<Step> history) {}
+    public record HistoryPage(List<Summary> orders, boolean hasMore) {
+        static final int SIZE = 20;
+
+        static HistoryPage fromRows(List<Summary> rows) {
+            int count = Math.min(SIZE, rows.size());
+            return new HistoryPage(List.copyOf(rows.subList(0, count)), rows.size() > SIZE);
+        }
+    }
 
     private final JdbcTemplate db;
     private final ObjectMapper json;
@@ -52,11 +60,13 @@ public class OrderStore {
         return saved;
     }
 
-    public List<Summary> recent(String buyer, int page) {
-        return db.query("""
+    public HistoryPage recent(String buyer, int page) {
+        // Read one extra row to distinguish a full last page from a page with a successor.
+        var rows = db.query("""
                 SELECT * FROM orders WHERE buyer = ?
-                ORDER BY created_at DESC, id DESC LIMIT 20 OFFSET ?
-                """, summary(), buyer, 20L * page);
+                ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?
+                """, summary(), buyer, HistoryPage.SIZE + 1, (long) HistoryPage.SIZE * page);
+        return HistoryPage.fromRows(rows);
     }
 
     @Transactional(readOnly = true, isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)

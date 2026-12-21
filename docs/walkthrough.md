@@ -29,7 +29,7 @@ The [catalogue](../src/main/java/dev/orderflow/domain/Catalogue.java) checks pro
 | --- | --- |
 | `GET /api/session` | The authenticated shopper and products. An anonymous request returns 401. |
 | `POST /api/orders` | The order UUID and server total. A missing CSRF token returns 403. An invalid quantity returns 400. |
-| `GET /api/orders?page=0` | Up to 20 orders belonging to this shopper, newest first. |
+| `GET /api/orders?page=0` | Up to 20 orders belonging to this shopper, newest first. The `X-Has-More` response header is `true` when another page exists. |
 | `GET /api/orders/{id}` | The order and a chronological list of recorded stages. |
 
 The [database constraint](../src/main/resources/schema.sql) makes the buyer and key pair unique. A retry of the same basket returns the existing ID. Changing the basket or payment simulation flag while reusing that key returns 409. The page keeps the key after a failed request until a checkout succeeds or a different basket is submitted. Reloading the page clears that in-memory key.
