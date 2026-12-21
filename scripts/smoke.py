@@ -51,6 +51,13 @@ class Shopper:
         if expected == 202:
             return json.loads(result)["id"]
 
+    def logout(self):
+        # Follow the redirect as a client without a browser's Accept header.
+        html = self.call("/logout", data=urlencode({"_csrf": self.csrf}).encode())
+        if b'name="password"' not in html:
+            raise AssertionError("Logout did not return the login form")
+        self.call("/api/session", 401)
+
 
 def check_order(buyer, other, items, decline, stages):
     key = str(uuid.uuid4())
@@ -76,4 +83,6 @@ if __name__ == "__main__":
     check_order(asha, ravi, {"PEN": 1}, True, ["SUBMITTED", "RESERVED", "DECLINED", "CANCELLED"])
     check_order(asha, ravi, {"BAG": 9}, False, ["SUBMITTED", "SOLD_OUT"])
     check_order(asha, ravi, {"PEN": 1}, False, ["SUBMITTED", "RESERVED", "PAID"])
-    print("Passed session, CSRF, basket validation, retry and buyer isolation checks.")
+    asha.logout()
+    ravi.logout()
+    print("Passed session, CSRF, basket validation, retry, buyer isolation and logout checks.")
